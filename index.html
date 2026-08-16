@@ -12,6 +12,17 @@
       content="Streakly — track your tasks and streaks."
     />
     <title>Streakly</title>
+    <script>
+      // Apply the saved theme before first paint so a returning Dark Mode
+      // user never sees a flash of the light theme.
+      try {
+        if (localStorage.getItem('streakly-theme') === 'dark') {
+          document.documentElement.classList.add('dark')
+        }
+      } catch {
+        // localStorage unavailable (e.g. private mode): keep the default theme.
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

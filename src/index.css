@@ -1,5 +1,9 @@
 @import 'tailwindcss';
 
+/* Class-based dark mode: the Dark Mode toggle adds a `dark` class to
+   <html>, and these variants restyle the whole app from one place. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans:
     system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
@@ -12,5 +16,5 @@ html {
 }
 
 body {
-  @apply bg-gray-50 text-gray-900;
+  @apply bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100;
 }

@@ -30,25 +30,34 @@ export function TaskCard({
 
   let statusChip: { label: string; classes: string } | null = null
   if (todayStr > task.end_date) {
-    statusChip = { label: 'Finished', classes: 'bg-gray-100 text-gray-500' }
+    statusChip = {
+      label: 'Finished',
+      classes: 'bg-gray-100 text-gray-500 dark:bg-gray-800 dark:text-gray-400',
+    }
   } else if (todayStr < task.start_date) {
     statusChip = {
       label: `Starts ${formatDate(task.start_date)}`,
-      classes: 'bg-gray-100 text-gray-500',
+      classes: 'bg-gray-100 text-gray-500 dark:bg-gray-800 dark:text-gray-400',
     }
   } else if (completedToday) {
-    statusChip = { label: '✓ Completed', classes: 'bg-green-100 text-green-700' }
+    statusChip = {
+      label: '✓ Completed',
+      classes: 'bg-green-100 text-green-700 dark:bg-green-500/15 dark:text-green-400',
+    }
   } else {
-    statusChip = { label: '○ Pending', classes: 'bg-orange-100 text-orange-700' }
+    statusChip = {
+      label: '○ Pending',
+      classes: 'bg-orange-100 text-orange-700 dark:bg-orange-500/15 dark:text-orange-400',
+    }
   }
 
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900">
       <div className="flex items-start justify-between gap-3">
         <Link to={`/tasks/${task.id}`} className="min-w-0 flex-1">
           <h3 className="truncate font-semibold">{task.title}</h3>
           {task.description && (
-            <p className="mt-0.5 line-clamp-2 text-sm text-gray-500">{task.description}</p>
+            <p className="mt-0.5 line-clamp-2 text-sm text-gray-500 dark:text-gray-400">{task.description}</p>
           )}
         </Link>
         {statusChip && (
@@ -60,28 +69,28 @@ export function TaskCard({
         )}
       </div>
 
-      <p className="mt-3 text-sm text-gray-600">
-        Day <span className="font-semibold text-gray-900">{stats.currentDay}</span> /{' '}
+      <p className="mt-3 text-sm text-gray-600 dark:text-gray-400">
+        Day <span className="font-semibold text-gray-900 dark:text-gray-100">{stats.currentDay}</span> /{' '}
         {task.duration}
       </p>
 
       <div className="mt-2 flex items-center gap-2">
-        <div className="h-2 flex-1 rounded-full bg-gray-100">
+        <div className="h-2 flex-1 rounded-full bg-gray-100 dark:bg-gray-800">
           <div
             className="h-2 rounded-full bg-orange-500 transition-all"
             style={{ width: `${stats.progressPercentage}%` }}
           />
         </div>
-        <span className="w-10 text-right text-xs text-gray-500">
+        <span className="w-10 text-right text-xs text-gray-500 dark:text-gray-400">
           {stats.progressPercentage}%
         </span>
       </div>
 
       <div className="mt-2 flex items-center justify-between text-sm">
-        <span className="text-gray-600">
+        <span className="text-gray-600 dark:text-gray-400">
           🔥 {stats.currentStreak} day streak
         </span>
-        <span className="text-gray-400">{stats.completionPercentage}% of days done</span>
+        <span className="text-gray-400 dark:text-gray-500">{stats.completionPercentage}% of days done</span>
       </div>
 
       <div className="mt-3 flex items-center justify-between gap-2">
@@ -91,7 +100,7 @@ export function TaskCard({
               type="button"
               disabled={toggling}
               onClick={() => onToggleComplete(task, false)}
-              className="rounded-lg px-3 py-1.5 text-sm font-medium text-gray-500 transition hover:bg-gray-100 disabled:opacity-60"
+              className="rounded-lg px-3 py-1.5 text-sm font-medium text-gray-500 transition hover:bg-gray-100 disabled:opacity-60 dark:text-gray-400 dark:hover:bg-gray-800"
             >
               {toggling ? '…' : 'Undo today'}
             </button>
@@ -106,21 +115,21 @@ export function TaskCard({
             </button>
           )
         ) : (
-          <span className="text-sm text-gray-400">{todayStr > task.end_date ? 'Period ended' : 'Not started yet'}</span>
+          <span className="text-sm text-gray-400 dark:text-gray-500">{todayStr > task.end_date ? 'Period ended' : 'Not started yet'}</span>
         )}
 
         {showActions && (
           <div className="flex gap-2">
             <Link
               to={`/tasks/${task.id}/edit`}
-              className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:bg-gray-100"
+              className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:bg-gray-100 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
             >
               Edit
             </Link>
             <button
               type="button"
               onClick={() => onDelete?.(task)}
-              className="rounded-lg border border-red-200 px-3 py-1.5 text-sm font-medium text-red-600 transition hover:bg-red-50"
+              className="rounded-lg border border-red-200 px-3 py-1.5 text-sm font-medium text-red-600 transition hover:bg-red-50 dark:border-red-900 dark:text-red-400 dark:hover:bg-red-950/40"
             >
               Delete
             </button>

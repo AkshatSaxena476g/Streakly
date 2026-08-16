@@ -48,12 +48,12 @@ export function DashboardPage() {
       </div>
 
       {error && (
-        <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
+        <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600 dark:bg-red-500/10 dark:text-red-400">
           {error}
         </p>
       )}
       {actionError && (
-        <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
+        <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600 dark:bg-red-500/10 dark:text-red-400">
           {actionError}
         </p>
       )}
@@ -63,8 +63,8 @@ export function DashboardPage() {
       <section>
         <h2 className="mb-3 text-lg font-semibold">Today's tasks</h2>
         {pendingToday.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-gray-300 bg-white py-10 text-center">
-            <p className="text-sm text-gray-500">
+          <div className="rounded-2xl border border-dashed border-gray-300 bg-white py-10 text-center dark:border-gray-800 dark:bg-gray-900">
+            <p className="text-sm text-gray-500 dark:text-gray-400">
               {started.length === 0
                 ? 'Nothing due today. Enjoy the rest of your day!'
                 : 'All done for today — great job! 🎉'}
@@ -88,10 +88,10 @@ export function DashboardPage() {
       <section>
         <h2 className="mb-3 text-lg font-semibold">Active tasks</h2>
         {active.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-gray-300 bg-white py-10 text-center">
-            <p className="text-sm text-gray-500">
+          <div className="rounded-2xl border border-dashed border-gray-300 bg-white py-10 text-center dark:border-gray-800 dark:bg-gray-900">
+            <p className="text-sm text-gray-500 dark:text-gray-400">
               No active tasks.{' '}
-              <Link to="/tasks/new" className="font-medium text-orange-600 hover:underline">
+              <Link to="/tasks/new" className="font-medium text-orange-600 hover:underline dark:text-orange-400">
                 Create your first one
               </Link>
             </p>

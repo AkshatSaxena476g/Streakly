@@ -11,24 +11,26 @@ function nextMonthKey(monthKey: string): string {
 
 function cellClasses(status: DayStatus, isToday: boolean): string {
   const base = 'flex aspect-square items-center justify-center rounded-md text-sm'
-  const todayRing = isToday ? ' ring-2 ring-orange-500 ring-offset-1' : ''
+  const todayRing = isToday
+    ? ' ring-2 ring-orange-500 ring-offset-1 dark:ring-offset-gray-900'
+    : ''
   switch (status) {
     case 'completed':
       return `${base} bg-green-500 font-semibold text-white${todayRing}`
     case 'missed':
-      return `${base} bg-red-100 font-medium text-red-600${todayRing}`
+      return `${base} bg-red-100 font-medium text-red-600 dark:bg-red-500/20 dark:text-red-400${todayRing}`
     case 'pending':
-      return `${base} border-2 border-orange-400 bg-white font-semibold text-orange-600${todayRing}`
+      return `${base} border-2 border-orange-400 bg-white font-semibold text-orange-600 dark:bg-gray-900 dark:text-orange-400${todayRing}`
     case 'future':
-      return `${base} bg-gray-100 text-gray-400${todayRing}`
+      return `${base} bg-gray-100 text-gray-400 dark:bg-gray-800 dark:text-gray-500${todayRing}`
   }
 }
 
 const LEGEND: { label: string; classes: string }[] = [
   { label: 'Completed', classes: 'bg-green-500' },
-  { label: 'Missed', classes: 'bg-red-100' },
-  { label: 'Pending', classes: 'border-2 border-orange-400 bg-white' },
-  { label: 'Future', classes: 'bg-gray-100' },
+  { label: 'Missed', classes: 'bg-red-100 dark:bg-red-500/20' },
+  { label: 'Pending', classes: 'border-2 border-orange-400 bg-white dark:bg-gray-900' },
+  { label: 'Future', classes: 'bg-gray-100 dark:bg-gray-800' },
 ]
 
 interface TaskCalendarProps {
@@ -70,10 +72,10 @@ export function TaskCalendar({ task, today }: TaskCalendarProps) {
 
         return (
           <div key={monthKey}>
-            <h3 className="mb-2 text-sm font-semibold text-gray-700">{monthLabel}</h3>
+            <h3 className="mb-2 text-sm font-semibold text-gray-700 dark:text-gray-300">{monthLabel}</h3>
             <div className="grid grid-cols-7 gap-1.5">
               {WEEKDAYS.map((d, i) => (
-                <div key={i} className="pb-1 text-center text-xs text-gray-400">
+                <div key={i} className="pb-1 text-center text-xs text-gray-400 dark:text-gray-500">
                   {d}
                 </div>
               ))}
@@ -95,7 +97,7 @@ export function TaskCalendar({ task, today }: TaskCalendarProps) {
         )
       })}
 
-      <div className="flex flex-wrap gap-4 border-t border-gray-100 pt-3 text-xs text-gray-500">
+      <div className="flex flex-wrap gap-4 border-t border-gray-100 pt-3 text-xs text-gray-500 dark:border-gray-800 dark:text-gray-400">
         {LEGEND.map((item) => (
           <span key={item.label} className="flex items-center gap-1.5">
             <span className={`inline-block h-3 w-3 rounded ${item.classes}`} />

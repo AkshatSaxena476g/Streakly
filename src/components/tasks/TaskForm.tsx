@@ -23,7 +23,7 @@ function presetForDuration(duration: number): string {
 }
 
 const inputClasses =
-  'w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/30'
+  'w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/30 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100'
 
 export function TaskForm({
   initialValues,
@@ -96,7 +96,7 @@ export function TaskForm({
 
       <div>
         <label htmlFor="description" className="mb-1 block text-sm font-medium">
-          Description <span className="font-normal text-gray-400">(optional)</span>
+          Description <span className="font-normal text-gray-400 dark:text-gray-500">(optional)</span>
         </label>
         <textarea
           id="description"
@@ -129,8 +129,8 @@ export function TaskForm({
               key={days}
               className={`cursor-pointer rounded-lg border px-3 py-2 text-center text-sm font-medium transition ${
                 preset === String(days)
-                  ? 'border-orange-500 bg-orange-50 text-orange-700'
-                  : 'border-gray-300 text-gray-600 hover:bg-gray-50'
+                  ? 'border-orange-500 bg-orange-50 text-orange-700 dark:bg-orange-500/15 dark:text-orange-400'
+                  : 'border-gray-300 text-gray-600 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-800'
               }`}
             >
               <input
@@ -147,8 +147,8 @@ export function TaskForm({
           <label
             className={`cursor-pointer rounded-lg border px-3 py-2 text-center text-sm font-medium transition ${
               preset === 'custom'
-                ? 'border-orange-500 bg-orange-50 text-orange-700'
-                : 'border-gray-300 text-gray-600 hover:bg-gray-50'
+                ? 'border-orange-500 bg-orange-50 text-orange-700 dark:bg-orange-500/15 dark:text-orange-400'
+                : 'border-gray-300 text-gray-600 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-800'
             }`}
           >
             <input
@@ -183,7 +183,7 @@ export function TaskForm({
       </div>
 
       {endDate && (
-        <p className="rounded-lg bg-gray-100 px-3 py-2 text-sm text-gray-600">
+        <p className="rounded-lg bg-gray-100 px-3 py-2 text-sm text-gray-600 dark:bg-gray-800 dark:text-gray-400">
           Period: <span className="font-medium">{formatDate(startDate)}</span> →{' '}
           <span className="font-medium">{formatDate(endDate)}</span> (
           {duration} days)
@@ -191,7 +191,7 @@ export function TaskForm({
       )}
 
       {(validationError || submitError) && (
-        <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
+        <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600 dark:bg-red-500/10 dark:text-red-400">
           {validationError ?? submitError}
         </p>
       )}
