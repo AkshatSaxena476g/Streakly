@@ -21,7 +21,7 @@ function endDateFor(startDate: string, duration: number): string {
 export async function fetchTasks(): Promise<TaskWithCompletions[]> {
   const { data, error } = await supabase
     .from('tasks')
-    .select('*, task_completions(*)')
+    .select('*, completions:task_completions(*)')
     .order('created_at', { ascending: false })
 
   if (error) throw error
@@ -31,7 +31,7 @@ export async function fetchTasks(): Promise<TaskWithCompletions[]> {
 export async function fetchTask(id: string): Promise<TaskWithCompletions | null> {
   const { data, error } = await supabase
     .from('tasks')
-    .select('*, task_completions(*)')
+    .select('*, completions:task_completions(*)')
     .eq('id', id)
     .maybeSingle()
 
